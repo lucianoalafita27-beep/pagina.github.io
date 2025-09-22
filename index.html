@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda de Cocina</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1> TIENDA DE UTENSILIOS - ZEA "SOSTENIBILIDAD EN CADA BOCADO"</h1>
+        </div>
+        <div class="search-cart">
+            <input type="text" id="buscador" placeholder="Buscar productos..." onkeyup="filtrarProductos()">
+            <div class="cart-icon" onclick="toggleCarrito()">
+                <i class='bx bxs-cart'></i>
+                <span id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <div id="carrito-desplegable">
+    <div class="carrito-header">
+        <h2>Carrito de Compras</h2>
+        <i class='bx bx-x' onclick="toggleCarrito()"></i>
+    </div>
+    <div id="items-carrito"></div>
+    <p id="subtotal">Subtotal: $0</p>
+    <button id="pagar-btn" onclick="pagar()">Pagar</button>
+</div>
+<!-- Modal de envío -->
+<div id="modal-envio" class="modal-envio">
+    <div class="modal-contenido">
+        <span class="cerrar" onclick="cerrarModal()">&times;</span>
+        <h2>Datos para el envío</h2>
+        <form id="envio-form">
+            <label for="nombre-envio">Nombre completo:</label>
+            <input type="text" id="nombre-envio" name="nombre-envio" required>
+
+            <label for="direccion-envio">Dirección:</label>
+            <input type="text" id="direccion-envio" name="direccion-envio" required>
+
+            <label for="correo-envio">Correo electrónico:</label>
+            <input type="email" id="correo-envio" name="correo-envio" required>
+
+            <label for="telefono-envio">Teléfono:</label>
+            <input type="tel" id="telefono-envio" name="telefono-envio" required>
+
+            <button type="submit">Confirmar envío</button>
+        </form>
+    </div>
+</div>
+
+
+    <main class="main-contenedor">
+    <!-- Columna izquierda vacía -->
+<div class="columna-izquierda">
+    <h3>Nuestra Misión</h3>
+    <p>
+        En <strong>ZEA</strong> creamos utensilios biodegradables como platos, cucharas y tenedores, 
+        elaborados a base de fécula de maíz. Una alternativa práctica, natural y amigable con el medio ambiente.
+    </p>
+     <h3>Nuestra Visión</h3>
+    <p>
+        En <strong>ZEA</strong> Ser una marca de referncia en utensilos biodegradables que combinan funcionalidad, calidad
+        y respeto por el medio ambiente, afreciendo a nuestros clientes soluciones sostenibles para su vida diaria.
+    </p>
+
+    <button id="seguimiento-btn">Ver seguimiento de pedido</button>
+
+    <!-- Contenedor simulador de seguimiento -->
+    <div id="simulador-seguimiento" class="simulador-seguimiento">
+        <h4>Seguimiento de tu pedido</h4>
+        <ul>
+            <li class="activo">Pedido recibido</li>
+            <li>Pendiente de preparación</li>
+            <li>En camino</li>
+            <li>En proceso de entrega</li>
+            <li>Entregado</li>
+         <!-- Nuevos botones -->
+    <div class="acciones-pedido">
+        <button id="cancelar-pedido">Cancelar pedido</button>
+        <button id="devolver-pedido">Solicitar devolución</button>
+    </div>
+    </div>
+</div>
+
+    <!-- Columna derecha: productos -->
+    <div class="columna-derecha">
+        <div class="productos" id="lista-productos">
+
+            <div class="producto">
+                <img src="imG/img1.jpeg" alt="Set de 24 cucharas">
+                <h2>Set de 24 cucharas</h2>
+                <p class="precio">$50</p>
+                <button onclick="agregarAlCarrito('Set de 24 cucharas', 50)"><i class='bx bx-cart-add'></i> Comprar</button>
+            </div>
+            <div class="producto">
+                <img src="imG/img2.jpeg" alt="Paquete de platos de 50 piezas">
+                <h2>Paquete de platos de 50 piezas</h2>
+                <p class="precio">$200</p>
+                <button onclick="agregarAlCarrito('Paquete de platos de 50 piezas', 200)"><i class='bx bx-cart-add'></i> Comprar</button>
+            </div>
+            <div class="producto">
+                <img src="imG/img3.jpeg" alt="Paquete de tenedores de 24 piezas">
+                <h2>Paquete de tenedores de 24 piezas</h2>
+                <p class="precio">$50</p>
+                <button onclick="agregarAlCarrito('Paquete de tenedores de 24 piezas', 50)"><i class='bx bx-cart-add'></i> Comprar</button>
+            </div>
+            <div class="producto">
+                <img src="imG/img4.jpeg" alt="Cubiertos de 24 piezas">
+                <h2>Cubiertos de 24 piezas</h2>
+                <p class="precio">$50</p>
+                <button onclick="agregarAlCarrito('Cubiertos de 24 piezas', 50)"><i class='bx bx-cart-add'></i> Comprar</button>
+            </div>
+            <div class="producto">
+                <img src="imG/img1.jpeg" alt="Set de 50 cucharas">
+                <h2>Set de 50 cucharas</h2>
+                <p class="precio">$90</p>
+                <button onclick="agregarAlCarrito('Set de 50 cucharas', 90)"><i class='bx bx-cart-add'></i> Comprar</button>
+            </div>
+            <div class="producto">
+                <img src="imG/img2.jpeg" alt="Paquete de platos de 90 piezas">
+                <h2>Paquete de platos de 90 piezas</h2>
+                <p class="precio">$260</p>
+                <button onclick="agregarAlCarrito('Paquete de platos de 90 piezas', 260)"><i class='bx bx-cart-add'></i> Comprar</button>
+            </div>
+            <div class="producto">
+                <img src="imG/img3.jpeg" alt="Paquete de tenedores de 50 piezas">
+                <h2>Paquete de tenedores de 50 piezas</h2>
+                <p class="precio">$90</p>
+                <button onclick="agregarAlCarrito('Paquete de tenedores de 50 piezas', 90)"><i class='bx bx-cart-add'></i> Comprar</button>
+            </div>
+            <div class="producto">
+                <img src="imG/img4.jpeg" alt="Cubiertos de 50 piezas">
+                <h2>Cubiertos de 50 piezas</h2>
+                <p class="precio">$90</p>
+                <button onclick="agregarAlCarrito('Cubiertos de 50 piezas', 90)"><i class='bx bx-cart-add'></i> Comprar</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Tienda de utensilios. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

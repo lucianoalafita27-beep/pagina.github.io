@@ -1,0 +1,560 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Fondo general de la página */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-image: url(img/img7.jpg); /* reemplaza con tu imagen */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Overlay general opcional para mejorar contraste */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.3); /* oscurece la imagen un poco */
+    z-index: -1;
+}
+
+/* Contenedor principal (columnas) */
+.main-contenedor {
+    display: flex;
+    gap: 20px;
+    padding: 20px 50px;
+}
+
+/* Modal carrito y envío también semi-transparente */
+#modal-envio, .simulador-seguimiento {
+    background-color: rgba(255,255,255,0.95);
+    border-radius: 12px;
+}
+
+
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background-color: #006064; /* azul oscuro */
+    color: white;
+}
+
+header h1 {
+    font-size: 1.8rem;
+}
+
+.search-cart {
+    display: flex;
+    align-items: center;
+}
+
+.search-cart input {
+    padding: 10px 15px;
+    border-radius: 25px;
+    border: none;
+    outline: none;
+    width: 220px;
+    transition: width 0.3s;
+}
+
+.search-cart input:focus {
+    width: 300px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+.cart-icon {
+    position: relative;
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+#cart-count {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background-color: #ffeb3b;
+    color: black;
+    font-weight: bold;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 0.8rem;
+}
+
+/* Carrito desplegable estilo Mercado Libre */
+#carrito-desplegable {
+    position: fixed;
+    right: -380px;
+    top: 0;
+    width: 360px;
+    height: 100%;
+    background-color: #e3f2fd; /* azul claro */
+    color: #212121;
+    padding: 20px;
+    box-shadow: -4px 0 20px rgba(0,0,0,0.3);
+    transition: right 0.3s;
+    overflow-y: auto;
+    border-left: 3px solid #42a5f5;
+    border-radius: 8px 0 0 8px;
+    z-index: 1000;
+}
+
+#carrito-desplegable.active {
+    right: 0;
+}
+
+.carrito-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.carrito-header i {
+    cursor: pointer;
+    font-size: 1.6rem;
+}
+
+#items-carrito {
+    max-height: 60%;
+    overflow-y: auto;
+}
+
+/* Producto en carrito estilo tarjeta sin imagen */
+.item-carrito {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #ffffff;
+    margin-bottom: 12px;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.item-carrito .info p {
+    margin: 2px 0;
+    font-size: 0.9rem;
+}
+
+.item-carrito button {
+    background-color: #ef5350;
+    border: none;
+    padding: 5px 8px;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.item-carrito button:hover {
+    background-color: #d32f2f;
+}
+
+#subtotal {
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+#pagar-btn {
+    width: 100%;
+    margin-top: 15px;
+    padding: 10px;
+    background-color: #42a5f5;
+    border: none;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+#pagar-btn:hover {
+    background-color: #1565c0;
+}
+
+/* Scroll elegante */
+#items-carrito::-webkit-scrollbar {
+    width: 6px;
+}
+
+#items-carrito::-webkit-scrollbar-thumb {
+    background-color: #42a5f5;
+    border-radius: 3px;
+}
+
+#items-carrito::-webkit-scrollbar-track {
+    background-color: rgba(0,0,0,0.05);
+}
+
+
+#subtotal {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+#pagar-btn {
+    width: 100%;
+    margin-top: 15px;
+    padding: 10px;
+    background-color: #26a69a;
+    border: none;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+#pagar-btn:hover {
+    background-color: #004d40;
+}
+
+/* Productos Grid */
+.productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    padding: 40px;
+}
+
+.producto {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-align: center;
+}
+
+.producto:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.producto img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.producto h2 {
+    padding: 15px 10px 5px;
+    font-size: 1.2rem;
+    color: #006064;
+}
+
+.precio {
+    color: #006064;
+    font-weight: bold;
+    margin: 10px 0;
+    font-size: 1.1rem;
+}
+
+.producto button {
+    background-color: #26a69a;
+    border: none;
+    padding: 10px 20px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.producto button i {
+    margin-right: 5px;
+}
+
+.producto button:hover {
+    background-color: #004d40;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #006064;
+    color: white;
+    margin-top: 30px;
+}
+
+/* Controles de cantidad dentro del carrito */
+.item-carrito .cantidad {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 5px;
+}
+
+.item-carrito .cantidad button {
+    width: 25px;
+    height: 25px;
+    font-weight: bold;
+    border: none;
+    border-radius: 4px;
+    background-color: #42a5f5;
+    color: white;
+    cursor: pointer;
+}
+
+.item-carrito .cantidad button:hover {
+    background-color: #1565c0;
+}
+
+.item-carrito .cantidad span {
+    width: 20px;
+    text-align: center;
+}
+
+/* Modal de envío */
+.modal-envio {
+    display: none; /* oculto por defecto */
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.5); /* fondo semi-transparente */
+}
+
+.modal-contenido {
+    background-color: #ffffff;
+    margin: 80px auto;
+    padding: 30px;
+    border-radius: 12px;
+    width: 400px;
+    max-width: 90%;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    position: relative;
+}
+
+.modal-contenido h2 {
+    text-align: center;
+    color: #006064;
+    margin-bottom: 20px;
+}
+
+.modal-contenido label {
+    display: block;
+    margin: 10px 0 5px;
+    font-weight: bold;
+    color: #004d40;
+}
+
+.modal-contenido input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #bdbdbd;
+    margin-bottom: 15px;
+}
+
+.modal-contenido button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background-color: #26a69a;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.modal-contenido button:hover {
+    background-color: #004d40;
+}
+
+.cerrar {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+    cursor: pointer;
+}
+
+/* Contenedor principal dividido en dos columnas */
+.main-contenedor {
+    display: flex;
+    gap: 20px;
+    padding: 20px 50px;
+}
+
+/* Columna izquierda: espacio vacío visible */
+.columna-izquierda {
+    flex: 1;
+    min-width: 200px;
+    background-color: #b2ebf2; /* color visible distinto */
+    border-radius: 12px;
+    height: fit-content;
+    padding: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.columna-izquierda h3 {
+    text-align: center;
+    font-size: 1.3rem;
+    margin-top: 15px;
+    color: #004d40;
+}
+
+.columna-izquierda p {
+    text-align: justify;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #212121;
+    padding: 0 10px;
+}
+
+.iconos-utensilios {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.iconos-utensilios i {
+    font-size: 2rem;
+    color: #26a69a;
+    transition: transform 0.3s, color 0.3s;
+}
+
+.iconos-utensilios i:hover {
+    transform: scale(1.2);
+    color: #004d40;
+}
+
+
+/* Columna derecha: productos */
+.columna-derecha {
+    flex: 3;
+}
+.simulador-seguimiento {
+    display: none;
+    background-color: #e1f5fe;
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.simulador-seguimiento li.activo {
+    border-left: 4px solid #26a69a;
+    background-color: #b2dfdb;
+    font-weight: bold;
+}
+
+#seguimiento-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #42a5f5;
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+#seguimiento-btn:hover {
+    background-color: #1565c0;
+}
+
+/* Simulador de seguimiento */
+.simulador-seguimiento {
+    display: none;
+    background-color: #e1f5fe;
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.simulador-seguimiento h4 {
+    text-align: center;
+    color: #006064;
+    margin-bottom: 10px;
+}
+
+.simulador-seguimiento ul {
+    list-style: none;
+    padding: 0;
+}
+
+.simulador-seguimiento li {
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    background-color: #ffffff;
+    border-radius: 6px;
+    border-left: 4px solid #bdbdbd;
+}
+
+.simulador-seguimiento li.activo {
+    border-left: 4px solid #26a69a;
+    background-color: #b2dfdb;
+    font-weight: bold;
+}
+
+#simulador-seguimiento button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 6px;
+    background-color: #26a69a;
+    color: white;
+    cursor: pointer;
+}
+
+#simulador-seguimiento button:hover {
+    background-color: #004d40;
+}
+
+.acciones-pedido {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+.acciones-pedido button {
+    flex: 1;
+    margin: 0 5px;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background-color: #ef5350; /* rojo para cancelar */
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.acciones-pedido button:hover {
+    opacity: 0.9;
+}
+
+#devolver-pedido {
+    background-color: #ffca28; /* amarillo para devolución */
+    color: #212121;
+}
+
+#devolver-pedido:hover {
+    opacity: 0.9;
+}
+
